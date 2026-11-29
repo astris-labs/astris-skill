@@ -60,4 +60,4 @@ When a redeploy broke an app that worked, and the user asks you to go back, call
 
 Variables return to that deploy's values until the next deploy.
 
-If `rollback` answers "Rollback is not available on this server.", tell the user, and fix forward with the steps above instead.
+If `rollback` answers "Rollback is off. To go back, run git revert with the commit that broke the app, then git push. If pushes do not deploy this app, deploy it again. A revert does not undo database changes. If the bad version ran a migration, fix the data or add a new migration before you push.", tell the user. Help them find the commit that broke the app and revert it, or fix forward with the steps above.
