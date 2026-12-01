@@ -10,6 +10,7 @@
 | `domains` | Bind a hostname to an application, verify a custom hostname once its DNS is set, read one hostname, or remove a hostname from an application. Without action, or with action bind, pass slug for an astris.live name and omit it to use the application slug, or pass hostname for the builder's own domain. With action verify, pass the domain_id from the bind result. A custom bind returns the records to create and routes nothing until verify reports status active. With action status, pass the domain_id; it reads the domain and its certificate word and changes nothing. With action remove, pass the domain_id and confirm true; the hostname stops routing and the record is gone. |
 | `deploy_hook` | Read this app's push-to-deploy URL. The URL is a secret, and anyone who holds it can start a deploy of this app. Never paste it into a public place, a log, a file in the repository, a commit message or an issue. To wire up GitHub, open the repository, then Settings, Webhooks, Add webhook, put the URL in Payload URL, set Content type to application/json, and subscribe to push events. |
 | `restart` | Restart an application. |
+| `app_health_check` | Set or clear an app health check. Your app's image needs curl or wget for this health check. Without either, each new version fails the check and your current version keeps running. |
 | `rollback` | Roll an application back to its last working deploy, or to a chosen commit from its last ten deploys. Env values return to that deploy's values until the next deploy. |
 | `database` | Create a Postgres or Redis database, read its status, run a backup of a Postgres database, list its backups, restore a Postgres database from one of its backups, get an upload address for a dump, import an uploaded dump, or delete one. The password is returned only on create. |
 | `compose` | Compose stacks cannot be created or redeployed. Deploy each service from your compose file as an app. For a database service, create a managed database instead. Stop, start, read the status of, or remove an existing stack by its compose_id. Removing a stack deletes its volumes and all their data. |
@@ -61,6 +62,8 @@ Later tools take an Astris id from an earlier result.
 | `domains` | `confirm` | Set to true to go ahead with remove. The remove sends nothing without it. |
 | `deploy_hook` | `app_id` | Astris application id. |
 | `restart` | `app_id` | Astris application id. |
+| `app_health_check` | `app_id` | Astris application id. |
+| `app_health_check` | `health_check_path` | Health check path, or null to clear it. |
 | `rollback` | `app_id` | Astris application id. |
 | `rollback` | `commit` | Optional. 7 to 40 hex characters of a commit from the last ten deploys. |
 | `database` | `action` | create, status, backup, backups, restore, import_upload, import, or delete. |
