@@ -14,7 +14,7 @@
 | `rollback` | Roll an application back to its last working deploy, or to a chosen commit from its last ten deploys. Env values return to that deploy's values until the next deploy. |
 | `database` | Create a Postgres or Redis database, read its status, run a backup of a Postgres database, list its backups, restore a Postgres database from one of its backups, get an upload address for a dump, import an uploaded dump, or delete one. The password is returned only on create. |
 | `compose` | Compose stacks cannot be created or redeployed. Deploy each service from your compose file as an app. For a database service, create a managed database instead. Stop, start, read the status of, or remove an existing stack by its compose_id. Removing a stack deletes its volumes and all their data. |
-| `diagnose` | Explains a failed deploy or an app that stopped (its exit code, or that it went over its memory limit), and returns the raw evidence when it cannot tell the cause. An empty diagnosis comes with a note that says what Astris checked. |
+| `diagnose` | Explains a failed deploy or an app that stopped (its exit code, a health check that kept failing, or that it went over its memory limit), and returns the raw evidence when it cannot tell the cause. An empty diagnosis comes with a note that says what Astris checked. The answer may carry a hint sentence. |
 | `list` | List the apps, the databases, the Compose stacks, or the projects on this account. |
 | `logs` | Read the runtime or deploy log lines for an application. |
 | `usage` | Read this account's plan, its pools, and the RAM, CPU, and disk it has used. |

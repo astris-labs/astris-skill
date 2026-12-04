@@ -30,6 +30,13 @@ When `next_step` says the pool memory is full, give the user that sentence and s
 When the exit code is not zero, read `log_tail`, fix the cause in the repository, commit and push it, then call `deploy` with the `app_id`.
 When the exit code is zero, `next_step` says no change is required: tell the user the app stopped cleanly and stop, because a redeploy alone changes nothing.
 
+### `health_check_failed`
+
+Astris stopped the app because its health check kept failing.
+When `next_step` says the image needs curl or wget, add one of them to the image first.
+When the probe was set through Astris, fix the probe path or the app's answer on that path in the repository and commit and push the fix, or clear `health_check_path` with `app_health_check`, then call `deploy` with the `app_id`.
+When the probe was not set through Astris, make the app satisfy that probe or ask the user to change it where it was set.
+
 ### No recognised cause
 
 `recognised` is `false` when the app reports an error and the evidence does not name a cause.
