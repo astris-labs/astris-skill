@@ -20,13 +20,13 @@ When `reason` names no step, find the first error in `log_tail`, fix it the same
 ### `out_of_memory`
 
 The app was stopped for using more memory than its limit.
-When `next_step` says the pool memory is full, give the user that sentence and stop: only the user can free the account's memory.
+When `next_step` says your plan's memory is full, give the user that sentence and stop: only the user can free the account's memory.
 Otherwise, read `log_tail`, reduce the app's memory use in the repository, commit and push it, then call `deploy` with the `app_id`.
 
 ### `app_exited`
 
 The app started and stopped.
-When `next_step` says the pool memory is full, give the user that sentence and stop: only the user can free the account's memory.
+When `next_step` says your plan's memory is full, give the user that sentence and stop: only the user can free the account's memory.
 When the exit code is not zero, read `log_tail`, fix the cause in the repository, commit and push it, then call `deploy` with the `app_id`.
 When the exit code is zero, `next_step` says no change is required: tell the user the app stopped cleanly and stop, because a redeploy alone changes nothing.
 

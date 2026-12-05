@@ -16,7 +16,7 @@
 | Pre-flight files | At most 64 files, with each path sent once. |
 | Pre-flight file size | At most 32 KiB of UTF-8 text per file, or 320 KiB for a package-lock.json, pnpm-lock.yaml, yarn.lock or bun.lock at the repository root. |
 | Pre-flight request size | At most 512 KiB for the JSON request body. |
-| Diagnose text | At most 50 lines, each at most 200 characters. |
+| Diagnose text | At most 50 lines, each at most 200 characters, except a next_step line, which keeps its whole last sentence. |
 
 A pre-flight call over any of these limits is refused whole and runs no check, so send fewer files instead of the same call again.
 
@@ -70,8 +70,8 @@ This account has no plan yet. Choose a plan at https://api.astris.run/console/bi
 
 ## Over the pool
 
-A refusal that says something does not fit this pool has one of two endings. Tell the user the sentence as it is, and never name a plan the sentence does not give.
+A refusal that says something does not fit your plan has one of two endings. Tell the user the sentence as it is, and never name a plan the sentence does not give.
 
-RAM and CPU do not fit this pool. Change your plan at https://api.astris.run/console/billing. To get more room, move to <Plan>: ask your coding agent to switch you to <Plan>, or run astris billing switch --plan <plan>.
+RAM and CPU do not fit your plan. Change your plan at https://api.astris.run/console/billing. To get more room, move to <Plan>: ask your coding agent to switch you to <Plan>, or run astris billing switch --plan <plan>.
 
-RAM and CPU do not fit this pool. Change your plan at https://api.astris.run/console/billing. You are on the largest plan we sell now. To ask for more room, write to support@astris.run.
+RAM and CPU do not fit your plan. Change your plan at https://api.astris.run/console/billing. You are on the largest plan we sell now. To ask for more room, write to support@astris.run.
