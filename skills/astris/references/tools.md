@@ -68,7 +68,8 @@ Later tools take an Astris id from an earlier result.
 | `rollback` | `commit` | Optional. 7 to 40 hex characters of a commit from the last ten deploys. |
 | `database` | `action` | create, status, backup, backups, restore, import_upload, import, or delete. |
 | `database` | `project` | Project name. Required when action is create. |
-| `database` | `name` | Database name. Required when action is create. |
+| `database` | `name` | Database name. Required when action is create, or when action is restore with target new. |
+| `database` | `target` | Optional for restore: same or new. new restores into a new database and needs name. |
 | `database` | `kind` | postgres or redis. Required when action is create. |
 | `database` | `database_id` | Astris database id. Required when action is status, backup, backups, restore, import_upload, import, or delete. |
 | `database` | `dump_key` | Backup key from action backups. Required when action is restore. |
