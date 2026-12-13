@@ -3,6 +3,7 @@
 | Tool | Description |
 | --- | --- |
 | `preflight` | Check the repository files you send, before you create an app. Returns a verdict of pass, fixable or refuse, and one row per check with its name, its result (pass, fixable, refuse or did not run) and its reason. |
+| `move_check` | Check a move plan before you move a project to Astris. Describe the project's apps, databases, buckets and domains. Astris answers, for each one, what it will make or why it cannot, and whether the whole plan fits this account's plan. It makes nothing and keeps nothing. Send variable names only, never their values, passwords, tokens or keys: a plan that holds one is refused. |
 | `deploy` | Create an app from a Git URL and queue its first deploy, or redeploy an existing app. Pass app_id to redeploy that app only. Other fields are ignored when app_id is set, except wait. Pass wait true to wait for the deployment this call queues to end, then return its outcome: done, error, cancelled, or still running, check status. wait is not ignored when app_id is set, and it does not apply to an SSH git_url. Without app_id, project, name, git_url, and branch are required. Call list with resource projects first and pass the exact name of an existing project; a name that matches none creates a new project. An SSH git_url creates the app and returns its deploy key without deploying. Add that key to the repository as a read-only deploy key, then deploy again with the returned application_id as app_id. Omit build for the default Nixpacks builder (no Dockerfile needed). Pass build "dockerfile" with the name of a Dockerfile in the top folder of the repository for custom builds. Every app builds from the top folder of its repository. Pass build "static" for HTML/CSS/JS-only sites served on port 80; port is ignored for static sites. Pass kind worker with a command to run it as the app's process with no public address, or kind cron with a command and a five-field schedule to run it on a timer. A cron app must keep running: it keeps its normal start, and the schedule runs the command inside it. |
 | `status` | Read an application's status, hostnames, and at most five deployments. |
 | `env` | This call replaces the whole set of variables, and omitted names are removed. No value is returned. |
@@ -16,7 +17,7 @@
 | `compose` | Compose stacks cannot be created or redeployed. Deploy each service from your compose file as an app. For a database service, create a managed database instead. Stop, start, read the status of, or remove an existing stack by its compose_id. Removing a stack deletes its volumes and all their data. |
 | `diagnose` | Explains a failed deploy or an app that stopped (its exit code, a health check that kept failing, or that it went over its memory limit), and returns the raw evidence when it cannot tell the cause. An empty diagnosis comes with a note that says what Astris checked. The answer may carry a hint sentence. |
 | `list` | List the apps, the databases, the Compose stacks, or the projects on this account. |
-| `logs` | Read the runtime or deploy log lines for an application. |
+| `logs` | Read the runtime or deploy log lines for an application. With since, read the stored runtime history in a time range, and search it for words. |
 | `usage` | Read this account's plan, its pools, and the RAM, CPU, and disk it has used. |
 | `plans` | Read the RAM, CPU, and disk each plan gives. |
 | `whoami` | Read which account and which API key this request uses. |
@@ -35,6 +36,11 @@ Later tools take an Astris id from an earlier result.
 | --- | --- | --- |
 | `preflight` | `files` | Array of files, each with a repository-relative path using forward slashes and the whole file contents as text. Send each path once. |
 | `preflight` | `env_names` | Optional. The app's variable names, as `env_names` returns them. Names only, never a value. |
+| `move_check` | `project` | Name of the project to move, 1 to 100 characters. Optional. |
+| `move_check` | `apps` | Apps to move, at most 50. Each has name, and may have kind (web, worker or cron), build (nixpacks, dockerfile or static), dockerfile, publish_directory, spa, port, command, schedule (five fields), memory_mb, and env_names (variable names only, at most 200). |
+| `move_check` | `databases` | Databases to move, at most 20. Each has name and engine (postgres or redis), and may have version and memory_mb. |
+| `move_check` | `buckets` | Storage buckets to move, at most 50. Each has name, and may have size_gb, the GB of files it holds. |
+| `move_check` | `domains` | Domains to move, at most 100. Each has hostname (such as shop.example.com, or *.example.com for a wildcard) and app, the name of an app in apps. |
 | `deploy` | `app_id` | Astris application id. When this is a non-empty string, redeploy that app and ignore every other field except wait. |
 | `deploy` | `project` | Project name. Required when app_id is absent. Created when this account has no project with that name. |
 | `deploy` | `name` | App name, 1 to 63 characters. Required when app_id is absent. |
@@ -87,6 +93,10 @@ Later tools take an Astris id from an earlier result.
 | `logs` | `source` | runtime or deploy. Omit it for runtime. |
 | `logs` | `tail` | How many lines. At most 500. |
 | `logs` | `deployment` | Which of the five newest deployments to read, 1 is the newest. Only with source deploy. |
+| `logs` | `since` | Start of the time range, as a UTC time such as 2026-12-13T09:00:00Z. Reads the stored runtime history. Not with tail or deployment. |
+| `logs` | `until` | End of the time range, as a UTC time. Only with since. Omit it for now. |
+| `logs` | `limit` | How many lines from the time range. At most 5000. Only with since. |
+| `logs` | `search` | Words to find in the lines, 1 to 200 characters, matched without regard to case. Only with since. |
 | `app_remove` | `app_id` | Astris application id. |
 | `app_remove` | `confirm_name` | The app's exact name. Removal runs only when this matches. |
 | `app_start` | `app_id` | Astris application id. |
