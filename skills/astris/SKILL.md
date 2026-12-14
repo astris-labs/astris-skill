@@ -28,7 +28,7 @@ Removing the app deletes the app and its data. Its databases and storage buckets
 To stop an app without removing it, call `app_stop` with its `app_id`. To start it again, call `app_start`.
 Delete an app, a database, a hostname, a bucket or a project only when the user asks you to.
 
-These tools can delete or replace data: `env`, `domains`, `database`, `compose`, `rollback`, `app_remove`, `storage` and `project`. Your MCP client may ask the user before it runs one of them.
+These tools can delete or replace data: `env`, `domains`, `database`, `compose`, `rollback`, `move_delete`, `app_remove`, `storage` and `project`. Your MCP client may ask the user before it runs one of them.
 
 When a deploy fails or an app stops answering, call `diagnose` with its `app_id` and tell the user what the result says.
 

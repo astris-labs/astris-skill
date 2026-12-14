@@ -4,6 +4,10 @@
 | --- | --- |
 | `preflight` | Check the repository files you send, before you create an app. Returns a verdict of pass, fixable or refuse, and one row per check with its name, its result (pass, fixable, refuse or did not run) and its reason. |
 | `move_check` | Check a move plan before you move a project to Astris. Describe the project's apps, databases, buckets and domains. Astris answers, for each one, what it will make or why it cannot, and whether the whole plan fits this account's plan. It makes nothing and keeps nothing. Send variable names only, never their values, passwords, tokens or keys: a plan that holds one is refused. |
+| `move_save` | Save a ready move plan to this account, so each item's state can be recorded. Check it first with move_check. |
+| `move_read` | Read a saved move plan and the state of each item. |
+| `move_record_state` | Record that one item of a saved move plan was made or filled, one step at a time. |
+| `move_delete` | Delete a saved move plan. It deletes nothing that the move made. |
 | `deploy` | Create an app from a Git URL and queue its first deploy, or redeploy an existing app. Pass app_id to redeploy that app only. Other fields are ignored when app_id is set, except wait. Pass wait true to wait for the deployment this call queues to end, then return its outcome: done, error, cancelled, or still running, check status. wait is not ignored when app_id is set, and it does not apply to an SSH git_url. Without app_id, project, name, git_url, and branch are required. Call list with resource projects first and pass the exact name of an existing project; a name that matches none creates a new project. An SSH git_url creates the app and returns its deploy key without deploying. Add that key to the repository as a read-only deploy key, then deploy again with the returned application_id as app_id. Omit build for the default Nixpacks builder (no Dockerfile needed). Pass build "dockerfile" with the name of a Dockerfile in the top folder of the repository for custom builds. Every app builds from the top folder of its repository. Pass build "static" for HTML/CSS/JS-only sites served on port 80; port is ignored for static sites. Pass kind worker with a command to run it as the app's process with no public address, or kind cron with a command and a five-field schedule to run it on a timer. A cron app must keep running: it keeps its normal start, and the schedule runs the command inside it. |
 | `status` | Read an application's status, hostnames, and at most five deployments. |
 | `env` | This call replaces the whole set of variables, and omitted names are removed. No value is returned. |
@@ -43,6 +47,17 @@ Later tools take an Astris id from an earlier result.
 | `move_check` | `databases` | Databases to move, at most 20. Each has name and engine (postgres or redis), and may have version and memory_mb. |
 | `move_check` | `buckets` | Storage buckets to move, at most 50. Each has name, and may have size_gb, the GB of files it holds. |
 | `move_check` | `domains` | Domains to move, at most 100. Each has hostname (such as shop.example.com, or *.example.com for a wildcard) and app, the name of an app in apps. |
+| `move_save` | `project` | Name of the project to move, 1 to 100 characters. Optional. |
+| `move_save` | `apps` | Apps to move, at most 50. Each has name, and may have kind (web, worker or cron), build (nixpacks, dockerfile or static), dockerfile, publish_directory, spa, port, command, schedule (five fields), memory_mb, and env_names (variable names only, at most 200). |
+| `move_save` | `databases` | Databases to move, at most 20. Each has name and engine (postgres or redis), and may have version and memory_mb. |
+| `move_save` | `buckets` | Storage buckets to move, at most 50. Each has name, and may have size_gb, the GB of files it holds. |
+| `move_save` | `domains` | Domains to move, at most 100. Each has hostname (such as shop.example.com, or *.example.com for a wildcard) and app, the name of an app in apps. |
+| `move_read` | `move_id` | The id of a saved move plan. |
+| `move_record_state` | `move_id` | The id of a saved move plan. |
+| `move_record_state` | `item_index` | The item's place in the plan, counted from 0 across apps, databases, buckets and domains, in that order. |
+| `move_record_state` | `state` | The next state of the item: made or filled. |
+| `move_delete` | `move_id` | The id of a saved move plan. |
+| `move_delete` | `confirm` | Must be true to delete. |
 | `deploy` | `app_id` | Astris application id. When this is a non-empty string, redeploy that app and ignore every other field except wait. |
 | `deploy` | `project` | Project name. Required when app_id is absent. Created when this account has no project with that name. |
 | `deploy` | `name` | App name, 1 to 63 characters. Required when app_id is absent. |
