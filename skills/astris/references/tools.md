@@ -26,7 +26,7 @@
 | `app_remove` | Remove an app and its data. It runs only when confirm_name is the app's exact name. Its databases and storage buckets are not removed. |
 | `app_start` | Start an application. |
 | `app_stop` | Stop an application. |
-| `storage` | Create a storage bucket and get its S3 credentials, list this account's buckets, read one bucket, issue a new key for one bucket, or delete an empty bucket. The secret key appears only when you create a bucket or issue a new key, so store it now. |
+| `storage` | Create a storage bucket and get its S3 credentials, list this account's buckets, read one bucket, issue a new key for one bucket, or delete an empty bucket. The secret key appears only when you create a bucket or issue a new key, so store it now. To prove a moved bucket, stop writes to both buckets, list the source bucket's objects with their names, sizes and MD5s, then call storage with action compare, and keep writes stopped until it answers. compare checks a list of objects from another bucket against this bucket and answers what is missing, different or extra. |
 | `billing` | Get a Checkout link for a plan, or a Customer Portal link for this account, or change the plan of an account that already pays. Checkout needs a plan name. The API says which plans are on sale. Portal takes no plan. Switch needs a plan name. It changes the plan at once, up or down, and the plan is then paid by the hour from the Astris balance, so only call switch after the person has picked a plan. Keep answers the plan the account has now. A smaller plan that cannot hold what the account uses is refused with each app, database, compose stack and bucket by name and size; free that room, then switch again. A deploy key or a key for one project cannot change the plan or read the balance. Balance reads the account's Astris balance and plan state. Redeem applies a beta code to the account. Add cash returns a payment link for a whole-dollar amount. |
 | `project` | Read one project on this account, or delete one that holds nothing. Deleting a project is final, and a project that still holds an application, a database, or a compose stack is refused by the route. |
 
@@ -104,9 +104,10 @@ Later tools take an Astris id from an earlier result.
 | `app_remove` | `confirm_name` | The app's exact name. Removal runs only when this matches. |
 | `app_start` | `app_id` | Astris application id. |
 | `app_stop` | `app_id` | Astris application id. |
-| `storage` | `action` | create, list, show, rotate, or delete. |
+| `storage` | `action` | create, list, show, rotate, delete, or compare. |
 | `storage` | `name` | Bucket name, 1 to 50 characters. Required when action is create. |
 | `storage` | `bucket_id` | Astris bucket id. Required when action is show, rotate, or delete. |
+| `storage` | `objects` | Every object of the source bucket: its name, size and MD5. At most 500 objects and 64 KiB of JSON. Send an empty list for an empty bucket. |
 | `billing` | `action` | checkout, portal, switch, keep, balance, redeem or add_cash. |
 | `billing` | `plan` | Plan name for checkout or switch. One of starter, growth, pro, scale, business. The API says which of these are on sale. |
 | `billing` | `code` | Beta code for redeem. Required when action is redeem. |
